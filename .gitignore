@@ -1,0 +1,13 @@
+fsmonitor
+src/fsmonitor
+mutex_demo
+process_demo
+thread_demo
+*.o
+*.out
+data/baseline.dat
+logs/*.log
+logs/*strace*.txt
+tests/outside/
+tests/sample.txt
+tests/test_directory/*.txt
