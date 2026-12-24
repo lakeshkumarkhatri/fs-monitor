@@ -49,10 +49,11 @@ sudo apt install build-essential libssl-dev
 
 ## 4. Project Compilation
 
-Open a terminal and navigate to the project directory:
+Clone the repository and navigate into the project directory:
 
 ```bash
-cd ~/Project/fs-monitor/fs-monitor
+git clone https://github.com/lakeshkumarkhatri/fs-monitor.git
+cd fs-monitor
 ```
 
 Compile all project programs:
@@ -78,13 +79,13 @@ mkdir -p /tmp/fsmonitor-test
 
 ### B. Create a Baseline
 
-To create baseline records for the files in the `tests` directory, run:
+To create baseline records for the target directory, run:
 
 ```bash
-./fsmonitor --baseline tests
+./fsmonitor --baseline /tmp/fsmonitor-test
 ```
 
-The baseline information is stored in:
+The baseline information is stored locally in:
 
 ```text
 data/baseline.dat
@@ -119,7 +120,7 @@ The application will stop monitoring, terminate the worker thread, close the com
 
 ## 6. Viewing Activity Logs and Baseline Data
 
-Activity logs are stored in:
+Activity logs are written locally to:
 
 ```text
 logs/activity.log
@@ -227,38 +228,23 @@ To remove the generated executables:
 make clean
 ```
 
-This removes the compiled programs but does not delete the source code, baseline data, or activity logs.
+This removes the compiled programs but does not delete your source code, local baseline data, or activity logs.
 
 ## 10. Project Structure
 
 ```text
 fs-monitor/
-│
-├── data/
-│   └── baseline.dat
-│
-├── logs/
-│   └── activity.log
-│
 ├── src/
 │   ├── main.c
 │   ├── process_demo.c
 │   ├── thread_demo.c
 │   └── mutex_demo.c
-│
-├── tests/
-│   └── sample.txt
-│
+├── .gitignore
 ├── Makefile
-├── README.md
-│
-├── fsmonitor
-├── process_demo
-├── thread_demo
-└── mutex_demo
+└── Readme.md
 ```
 
-The structure above shows the main project files. Additional test files and tracing logs may also be present.
+Compiled binaries (`fsmonitor`, `process_demo`, `thread_demo`, `mutex_demo`) and runtime artifacts (`data/baseline.dat`, `logs/activity.log`) are generated locally and excluded by `.gitignore`.
 
 ## 11. Notes
 
@@ -266,7 +252,7 @@ The structure above shows the main project files. Additional test files and trac
 - The main application monitors the selected directory; recursive monitoring of all subdirectories is not currently provided.
 - Create the baseline before performing integrity verification.
 - The baseline file is a reference record and is not designed to be tamper-proof.
-- The activity log and baseline data are stored inside the project directory.
+- The activity log and baseline data are stored locally inside the project directory.
 
 ## 12. Project Information
 
